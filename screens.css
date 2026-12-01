@@ -1,0 +1,122 @@
+/* Shared screen hierarchy */
+:root {
+  --paper: #f5f5f1;
+  --white: #fffefa;
+  --ink: #202c33;
+  --muted: #54636a;
+  --green: #254b56;
+  --line: #d9e0df;
+  --soft: #e5eff0;
+  --serif: "Noto Sans KR", system-ui, sans-serif;
+}
+.intro h1 { font-size: clamp(28px, 4vw, 42px); }
+.page-heading { margin-bottom: 22px; }
+#app > .form {
+  max-width: 760px;
+  padding: clamp(16px, 3vw, 32px);
+}
+#app > .form .actions {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 3px;
+}
+.home-overview {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 38px);
+}
+.home-overview > .home-timeline,
+.home-overview > .home-album {
+  padding: 12px 0 0;
+  border-top: 2px solid var(--line);
+}
+.home-overview > section > .row { min-height: 32px; margin-bottom: 8px; }
+.home-overview .home-gallery {
+  grid-template-columns: repeat(3, minmax(0, 108px));
+}
+.home-overview .home-gallery .photo-frame { max-height: 125px; }
+.album-section {
+  display: grid;
+  grid-template-columns: minmax(112px, .65fr) minmax(0, 3fr);
+  gap: clamp(12px, 2vw, 24px);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.album-section + .album-section { margin-top: 0; }
+.album-section h2 { font-size: clamp(17px, 2.2vw, 23px); }
+.album-section .tile { border: 0; box-shadow: none; background: transparent; }
+.album-section .photo-frame { border-radius: 10px; }
+.album-section .tile > div { padding: 8px 2px 2px; }
+.album-section .tile small { font-variant-numeric: tabular-nums; }
+
+.record-feed {
+  max-width: none;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.record-feed > .record {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.record-feed > .record + .record { border-top: 1px solid var(--line); }
+.record-feed > .care-record {
+  grid-template-columns: clamp(62px, 10vw, 100px) minmax(0, 1fr);
+  gap: clamp(12px, 2.6vw, 32px);
+  padding: clamp(13px, 2vw, 22px);
+}
+.record-feed .care-summary small { font-variant-numeric: tabular-nums; }
+.record-feed > .record:focus-within { outline: 2px solid var(--green); outline-offset: -3px; }
+
+.settings-layout {
+  display: block;
+  max-width: 760px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.settings-layout > .panel {
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: clamp(16px, 3vw, 26px);
+}
+.settings-layout > .panel + .panel { border-top: 1px solid var(--line); }
+#family-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.care-page .visit-detail {
+  box-shadow: none;
+  border-radius: 14px;
+  column-gap: 28px;
+}
+.care-page .visit-detail .contents div {
+  background: transparent;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+@media (min-width: 961px) {
+  #record-form:has(input[value="care"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #record-form:has(input[value="care"]) > :not(label:has(input[name="author"], input[name="date"])) {
+    grid-column: 1 / -1;
+  }
+  #record-form:has(input[value="care"]) > label:has(input[name="author"]) { grid-area: 1 / 1; }
+  #record-form:has(input[value="care"]) > label:has(input[name="date"]) { grid-area: 1 / 2; }
+}
+@media (max-width: 720px) {
+  .home-overview { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-overview .home-gallery { grid-template-columns: repeat(3, minmax(0, 78px)); }
+  .home-overview .home-gallery .photo-frame { max-height: 88px; }
+  .album-section { display: block; padding: 12px 0 20px; }
+  .album-section .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #family-form { grid-template-columns: minmax(0, 1fr); }
+}
+
