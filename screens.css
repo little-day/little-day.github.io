@@ -120,3 +120,28 @@
   #family-form { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+/* Give the home previews room without hiding either section. */
+.home-overview .home-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-overview .home-gallery .photo-frame { max-height: 180px; }
+.home-overview .home-gallery .tile h3 {
+  font-size: 13px;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.home-overview .home-records > .care-record {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 601px) and (max-width: 720px) {
+  .home-overview { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .home-overview > .home-album { border-top-width: 2px; }
+}
+@media (max-width: 600px) {
+  .home-overview .home-gallery .photo-frame { max-height: clamp(110px, 33vw, 165px); }
+  .home-overview .home-records > .care-record { grid-template-columns: 54px minmax(0, 1fr); }
+}
