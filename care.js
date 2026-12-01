@@ -49,6 +49,7 @@ function store(name,operation,value) {
  });
 }
 function fileUrl(blob) {
+ if (typeof blob === "string") return blob;
  const value = URL.createObjectURL(blob);
  urls.push(value);
  return value;
@@ -253,7 +254,7 @@ async function start() {
   cards = [...oldPhotos.filter(photo=>usedIds.has(photo.id)),...savedCards];
   previousRecords = records;
   sourceCards = oldPhotos;
-  visits = savedVisits.filter(visit=>visit.id!=="sample").sort((a,b)=>b.created-a.created);
+  visits = [...publishedCare.filter(item => !savedVisits.some(saved => saved.id === item.id)), ...savedVisits].filter(visit=>visit.id!=="sample").sort((a,b)=>b.created-a.created);
   space = settings.find(item=>item.id==="space")?.name ?? space;
  } catch {
   toast("브라우저의 저장 공간을 열 수 없어요.");

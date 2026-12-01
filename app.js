@@ -77,6 +77,7 @@ function storage(store, action, value) {
 }
 
 function url(blob) {
+  if (typeof blob === "string") return blob;
   const value = URL.createObjectURL(blob);
   urls.push(value);
   return value;
@@ -535,14 +536,15 @@ function writeCareRecord(item,linkedPhotos) {
   });
 }
 function updateReports(handovers) {
-  careRecords=handovers.filter(item=>item.id!=="sample").map(item=>({...item,isCareRecord:true,source:item.source||"돌봄 담당자"}));
+  const savedIds = new Set(handovers.map(item => item.id));
+  careRecords=[...publishedCare.filter(item => !savedIds.has(item.id)), ...handovers].filter(item=>item.id!=="sample").map(item=>({...item,isCareRecord:true,source:item.source||"돌봄 담당자"}));
 }
 async function start() {
   try {
     db = await database();
     const [savedPhotos,savedRecords,settings,handovers] = await Promise.all(["photos","records","settings","handovers"].map(store => storage(store,"getAll")));
     updateReports(handovers);
-    photos.push(...savedPhotos);
+    photos.push(...publishedAlbum, ...savedPhotos);
     records = savedRecords;
     spaceName = settings[0]?.name ?? spaceName;
   } catch {
@@ -553,7 +555,7 @@ async function start() {
     if (!event.persisted || !db) return;
     try {
       const [storedPhotos,handovers] = await Promise.all([storage("photos","getAll"),storage("handovers","getAll")]);
-      photos = [...demos,...storedPhotos];
+      photos = [...demos,...publishedAlbum,...storedPhotos];
       updateReports(handovers);
       if (["","#home","#family","#story","#records"].includes(location.hash)) render();
     } catch {}
