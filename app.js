@@ -123,11 +123,11 @@ function timelineCard(item) {
 function home() {
   const gallery = albumPhotos().slice(0,3);
   const recent = timeline().slice(0,2);
-  return '<div class="home-title">'+intro(spaceName)+'</div>'+
-    '<div class="home-overview"><section class="home-timeline"><div class="row"><h2>최근 돌봄 기록</h2><a class="inline" href="#records">전체 보기</a></div>'+
-    (recent.length?'<div class="home-records">'+recent.map(timelineCard).join("")+'</div>':'<p class="muted">아직 돌봄 기록이 없어요.</p>')+'</section>'+
-    '<section class="home-album"><div class="row"><h2>가족 앨범</h2><a class="inline" href="#story">앨범 보기</a></div>'+
-    (gallery.length?'<div class="grid home-gallery">'+gallery.map(tile).join("")+'</div>':'<p class="muted">아직 앨범에 사진이 없어요.</p>')+'</section></div>';
+  return '<section class="home-feature"><div class="home-feature-title">'+intro(spaceName)+
+    '<a class="btn primary" href="#story">가족 앨범 보기</a></div>'+
+    (gallery.length?'<div class="grid home-gallery">'+gallery.map(tile).join("")+'</div>':'<p class="panel muted">가족 앨범에 사진을 추가해 보세요.</p>')+'</section>'+
+    '<section class="home-timeline"><div class="row"><h2>최근 돌봄 기록</h2><a class="inline" href="#records">전체 보기</a></div>'+
+    (recent.length?'<div class="home-records">'+recent.map(timelineCard).join("")+'</div>':'<p class="panel muted">아직 돌봄 기록이 없어요.</p>')+'</section>';
 }
 function newsDetail(item) {
   const connected = replies(item.id);
